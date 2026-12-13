@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Ajit Pal Sir ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #160d35, #421b50, #172c52, #541d42);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 12px;
+    color: white;
+    overflow-x: hidden;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {opacity: 0.8;}
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 550px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.09);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 28px;
+    box-shadow: 0 15px 60px rgba(0,0,0,0.3);
+    animation: entrance 1.2s ease;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-heart {
+    font-size: 65px;
+    animation: heartbeat 1.5s infinite;
+    margin-bottom: 12px;
+}
+
+@keyframes heartbeat {
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.15);}
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #ffd1e5;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 43px);
+    color: #ffb7d5;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(255,100,170,0.4);
+}
+
+h2 {
+    font-size: 22px;
+    color: #ffe0ed;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: #d9c8f5;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.divider {
+    width: 90px;
+    height: 3px;
+    margin: 20px auto;
+    background: linear-gradient(90deg, #ff65a5, #ffe1f0);
+    border-radius: 10px;
+}
+
+.message {
+    text-align: left;
+    line-height: 1.9;
+    color: #f6eefa;
+    font-size: 15px;
+}
+
+.message p {
+    margin-bottom: 15px;
+}
+
+.highlight {
+    color: #ffb8d7;
+    font-weight: bold;
+}
+
+.quote {
+    margin: 22px 0;
+    padding: 18px;
+    background: rgba(255,255,255,0.08);
+    border-left: 3px solid #ff8cba;
+    border-radius: 12px;
+    color: #ffe0ed;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+button {
+    margin-top: 18px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 35px;
+    background: linear-gradient(45deg, #ff4d91, #ff91b9);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(255,70,140,0.35);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px #ff72ae;
+}
+
+#forgiveness {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255,255,255,0.09);
+    border-radius: 15px;
+    animation: entrance 1s ease;
+    color: #ffe0ed;
+    line-height: 1.8;
+}
+
+.signature {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    color: #d6c7ec;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.signature strong {
+    color: #ffb7d5;
+    font-size: 16px;
+}
+
+.footer {
+    font-size: 11px;
+    color: #bbaad5;
+    margin-top: 18px;
+}
+
+@media(max-width: 400px) {
+    .container {
+        padding: 28px 19px;
+    }
+    .message {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="container">
+
+    <div class="top-heart">🥺❤️</div>
+
+    <div class="tag">A HEARTFELT MESSAGE FROM OUR CLASS</div>
+
+    <h1>WE ARE SORRY!</h1>
+
+    <h2>Respected Ajit Pal Sir</h2>
+
+    <div class="subtitle">
+        Head of Department – Anatomy
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="message">
+
+        <p>
+            <strong class="highlight">Respected Sir,</strong>
+        </p>
+
+        <p>
+            On behalf of our entire class, I sincerely apologize
+            for the mistake made by our class.
+        </p>
+
+        <p>
+            As your Class Representative (CR), I want to convey
+            our heartfelt apology. We never intended to hurt,
+            disappoint, or disrespect you in any way.
+        </p>
+
+        <p>
+            We truly respect you and value your guidance,
+            patience, efforts and everything you do for us.
+            Your words and teachings mean a lot to our class.
+        </p>
+
+        <p>
+            We understand our mistake and assure you that
+            we will learn from this experience and try our
+            best not to repeat it.
+        </p>
+
+    </div>
+
+    <div class="quote">
+        "A mistake does not define us, but learning from it
+        makes us better."
+        <br><br>
+        Sir, please give our class one more chance. 🙏
+    </div>
+
+    <h2 style="color:#ffb7d5;">
+        PLEASE FORGIVE US, SIR! ❤️
+    </h2>
+
+    <button onclick="showSorry()">
+        Click Here, Sir ❤️
+    </button>
+
+    <div id="forgiveness">
+        <div style="font-size:40px;">🙏❤️🌸</div>
+        <h2>One Last Request!</h2>
+        Sir, your forgiveness would mean a lot to all of us.
+        <br>
+        We promise to be more responsible and respectful.
+        <br><br>
+        <strong>With lots of respect, Sir! ❤️</strong>
+    </div>
+
+    <div class="signature">
+        With sincere apologies and respect,
+        <br>
+        <strong>Your Class Representative (CR)</strong>
+        <br>
+        On behalf of the entire class ❤️
+    </div>
+
+    <div class="footer">
+        MADE WITH RESPECT, REGRET & LOTS OF SINCERITY ❤️
+    </div>
+
+</div>
+
+<script>
+const particles = document.getElementById("particles");
+
+const symbols = ["❤️", "💗", "💕", "🌸", "✨", "🥺"];
+
+function createParticle() {
+    const p = document.createElement("div");
+
+    p.className = "particle";
+    p.innerText = symbols[
+        Math.floor(Math.random() * symbols.length)
+    ];
+
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.fontSize = (15 + Math.random() * 20) + "px";
+    p.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    particles.appendChild(p);
+
+    setTimeout(() => {
+        p.remove();
+    }, 11000);
+}
+
+setInterval(createParticle, 450);
+createParticle();
+
+function showSorry() {
+    const box = document.getElementById("forgiveness");
+
+    box.style.display = "block";
+
+    document.querySelector("button").innerText =
+        "Thank You, Sir ❤️";
+
+    // Special celebration
+    for (let i = 0; i < 40; i++) {
+        setTimeout(createParticle, i * 60);
+    }
+
+    box.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+</script>
+
+</body>
+</html>
