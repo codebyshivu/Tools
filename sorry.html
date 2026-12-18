@@ -4,359 +4,903 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sorry Ajit Pal Sir ❤️</title>
+
+<title>Dear Himani ❤️</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    min-height: 100vh;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(-45deg, #160d35, #421b50, #172c52, #541d42);
-    background-size: 400% 400%;
-    animation: gradient 12s ease infinite;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px 12px;
+    background: #100b18;
     color: white;
+    font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
 }
 
-@keyframes gradient {
-    0% {background-position: 0% 50%;}
-    50% {background-position: 100% 50%;}
-    100% {background-position: 0% 50%;}
-}
+/* BACKGROUND */
 
-#particles {
+body::before {
+    content: "";
     position: fixed;
     inset: 0;
-    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 20%, #52213c33, transparent 40%),
+        radial-gradient(circle at 80% 80%, #64244d22, transparent 40%);
     pointer-events: none;
+    z-index: -1;
 }
 
-.particle {
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at top, #562044, transparent 60%),
+        linear-gradient(145deg, #100b18, #251020);
+}
+
+.hero-content {
+    max-width: 750px;
+    animation: appear 2s ease;
+}
+
+.small {
+    color: #ff9ebd;
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(65px, 12vw, 110px);
+    color: #ff9cba;
+    margin: 25px 0;
+    text-shadow: 0 0 30px #ff4f8b;
+}
+
+.hero p {
+    color: #e8cbd9;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.heart {
+    color: #ff6194;
+    font-size: 35px;
+    animation: heartbeat 1.2s infinite;
+    display: inline-block;
+    margin: 20px;
+}
+
+.start-btn {
+    margin-top: 30px;
+    padding: 14px 35px;
+    border: 1px solid #ff8cb4;
+    background: #ff6194;
+    color: white;
+    border-radius: 40px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 0 25px #ff619455;
+}
+
+.start-btn:hover {
+    transform: scale(1.08);
+    background: #ff3e80;
+}
+
+/* SECTION */
+
+section {
+    padding: 85px 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 48px;
+    color: #ff9cba;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #bca7b9;
+    font-size: 12px;
+    margin-bottom: 55px;
+}
+
+/* TIMELINE */
+
+.timeline {
+    max-width: 750px;
+    margin: auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
     position: absolute;
-    bottom: -40px;
-    animation: floatUp linear forwards;
-    opacity: 0.8;
+    width: 2px;
+    background: linear-gradient(#ff6194, #a76bdb);
+    top: 0;
+    bottom: 0;
+    left: 18px;
+}
+
+.memory {
+    position: relative;
+    margin-bottom: 40px;
+    padding-left: 55px;
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s;
+}
+
+.memory.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.memory::before {
+    content: '❤';
+    position: absolute;
+    left: 6px;
+    top: 15px;
+    background: #ff6194;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    box-shadow: 0 0 15px #ff6194;
+}
+
+.memory-card {
+    background: linear-gradient(135deg, #29172d, #211528);
+    border: 1px solid #70405e;
+    border-radius: 18px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.memory-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff80ae;
+    box-shadow: 0 10px 35px #ff619420;
+}
+
+.memory-date {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #ff94b8;
+    text-transform: uppercase;
+}
+
+.memory-card h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    color: #ffc0d4;
+    margin: 12px 0;
+}
+
+.memory-card p {
+    color: #d4c2d0;
+    line-height: 2;
+    font-size: 13px;
+}
+
+/* QUOTE */
+
+.quote {
+    background: linear-gradient(135deg, #411a35, #25132c);
+    text-align: center;
+    padding: 85px 25px;
+}
+
+.quote p {
+    max-width: 650px;
+    margin: 20px auto;
+    color: #f5d8e6;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(27px, 5vw, 39px);
+    line-height: 1.7;
+}
+
+/* CONFESSION */
+
+.confession {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at center, #56203e, #100b18 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.confession-content {
+    max-width: 700px;
+}
+
+.confession h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(45px, 9vw, 75px);
+    color: #ff9cba;
+    margin: 25px 0;
+}
+
+.confession p {
+    color: #f4dce8;
+    line-height: 2.2;
+    font-size: 14px;
+}
+
+.big-love {
+    font-family: 'Dancing Script', cursive;
+    color: #ff8db5;
+    font-size: 42px;
+    margin: 35px 0;
+}
+
+.reveal-btn {
+    padding: 15px 35px;
+    margin-top: 30px;
+    background: #ff6194;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 0 25px #ff619455;
+    transition: .3s;
+}
+
+.reveal-btn:hover {
+    transform: scale(1.06);
+}
+
+.final-message {
+    display: none;
+    margin-top: 40px;
+    animation: appear 1.5s ease;
+}
+
+.final-message h2 {
+    font-size: clamp(40px, 8vw, 55px);
+}
+
+.final-message p {
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #a88b9e;
+    font-size: 11px;
+    background: #100b18;
+    line-height: 2;
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff6194;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 10;
 }
 
 @keyframes floatUp {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-    15% {opacity: 0.8;}
-    100% {
-        transform: translateY(-115vh) rotate(360deg);
+    to {
+        transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
 }
 
-.container {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 550px;
-    padding: 35px 25px;
-    text-align: center;
-    background: rgba(255,255,255,0.09);
-    backdrop-filter: blur(18px);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 28px;
-    box-shadow: 0 15px 60px rgba(0,0,0,0.3);
-    animation: entrance 1.2s ease;
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.3);
+    }
 }
 
-@keyframes entrance {
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(45px);
+        transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-.top-heart {
-    font-size: 65px;
-    animation: heartbeat 1.5s infinite;
-    margin-bottom: 12px;
-}
+/* MOBILE */
 
-@keyframes heartbeat {
-    0%,100% {transform: scale(1);}
-    50% {transform: scale(1.15);}
-}
+@media(max-width: 600px) {
 
-.tag {
-    display: inline-block;
-    background: rgba(255,255,255,0.12);
-    padding: 8px 17px;
-    border-radius: 30px;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: #ffd1e5;
-    margin-bottom: 18px;
-}
-
-h1 {
-    font-size: clamp(30px, 7vw, 43px);
-    color: #ffb7d5;
-    margin-bottom: 10px;
-    text-shadow: 0 0 20px rgba(255,100,170,0.4);
-}
-
-h2 {
-    font-size: 22px;
-    color: #ffe0ed;
-    margin-bottom: 7px;
-}
-
-.subtitle {
-    color: #d9c8f5;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.divider {
-    width: 90px;
-    height: 3px;
-    margin: 20px auto;
-    background: linear-gradient(90deg, #ff65a5, #ffe1f0);
-    border-radius: 10px;
-}
-
-.message {
-    text-align: left;
-    line-height: 1.9;
-    color: #f6eefa;
-    font-size: 15px;
-}
-
-.message p {
-    margin-bottom: 15px;
-}
-
-.highlight {
-    color: #ffb8d7;
-    font-weight: bold;
-}
-
-.quote {
-    margin: 22px 0;
-    padding: 18px;
-    background: rgba(255,255,255,0.08);
-    border-left: 3px solid #ff8cba;
-    border-radius: 12px;
-    color: #ffe0ed;
-    font-style: italic;
-    line-height: 1.8;
-}
-
-button {
-    margin-top: 18px;
-    padding: 15px 25px;
-    border: none;
-    border-radius: 35px;
-    background: linear-gradient(45deg, #ff4d91, #ff91b9);
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 25px rgba(255,70,140,0.35);
-    transition: 0.3s;
-}
-
-button:hover {
-    transform: scale(1.06);
-    box-shadow: 0 0 30px #ff72ae;
-}
-
-#forgiveness {
-    display: none;
-    margin-top: 25px;
-    padding: 20px;
-    background: rgba(255,255,255,0.09);
-    border-radius: 15px;
-    animation: entrance 1s ease;
-    color: #ffe0ed;
-    line-height: 1.8;
-}
-
-.signature {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,0.15);
-    color: #d6c7ec;
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.signature strong {
-    color: #ffb7d5;
-    font-size: 16px;
-}
-
-.footer {
-    font-size: 11px;
-    color: #bbaad5;
-    margin-top: 18px;
-}
-
-@media(max-width: 400px) {
-    .container {
-        padding: 28px 19px;
+    section {
+        padding: 70px 15px;
     }
-    .message {
-        font-size: 14px;
+
+    .memory {
+        padding-left: 45px;
     }
+
+    .memory-card {
+        padding: 20px;
+    }
+
+    .section-title {
+        font-size: 40px;
+    }
+
 }
 </style>
 </head>
 
 <body>
 
-<div id="particles"></div>
+<!-- INTRODUCTION -->
 
-<div class="container">
+<div class="hero">
 
-    <div class="top-heart">🥺❤️</div>
+    <div class="hero-content">
 
-    <div class="tag">A HEARTFELT MESSAGE FROM OUR CLASS</div>
+        <div class="small">
+            A little story about us
+        </div>
 
-    <h1>WE ARE SORRY!</h1>
-
-    <h2>Respected Ajit Pal Sir</h2>
-
-    <div class="subtitle">
-        Head of Department – Anatomy
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="message">
+        <h1>Dear Himani ❤️</h1>
 
         <p>
-            <strong class="highlight">Respected Sir,</strong>
+            Kuch log zindagi mein achanak aate hain...
+            <br>
+            Aur pata bhi nahi chalta kab woh itne special ban jaate hain.
+            <br><br>
+            This is not just a webpage.
+            This is a little collection of memories
+            that I never want to forget.
         </p>
 
-        <p>
-            On behalf of our entire class, I sincerely apologize
-            for the mistake made by our class.
-        </p>
+        <div class="heart">♥</div>
 
-        <p>
-            As your Class Representative (CR), I want to convey
-            our heartfelt apology. We never intended to hurt,
-            disappoint, or disrespect you in any way.
-        </p>
-
-        <p>
-            We truly respect you and value your guidance,
-            patience, efforts and everything you do for us.
-            Your words and teachings mean a lot to our class.
-        </p>
-
-        <p>
-            We understand our mistake and assure you that
-            we will learn from this experience and try our
-            best not to repeat it.
-        </p>
-
-    </div>
-
-    <div class="quote">
-        "A mistake does not define us, but learning from it
-        makes us better."
-        <br><br>
-        Sir, please give our class one more chance. 🙏
-    </div>
-
-    <h2 style="color:#ffb7d5;">
-        PLEASE FORGIVE US, SIR! ❤️
-    </h2>
-
-    <button onclick="showSorry()">
-        Click Here, Sir ❤️
-    </button>
-
-    <div id="forgiveness">
-        <div style="font-size:40px;">🙏❤️🌸</div>
-        <h2>One Last Request!</h2>
-        Sir, your forgiveness would mean a lot to all of us.
         <br>
-        We promise to be more responsible and respectful.
-        <br><br>
-        <strong>With lots of respect, Sir! ❤️</strong>
-    </div>
 
-    <div class="signature">
-        With sincere apologies and respect,
-        <br>
-        <strong>Your Class Representative (CR)</strong>
-        <br>
-        On behalf of the entire class ❤️
-    </div>
+        <button class="start-btn"
+        onclick="document.getElementById('memories').scrollIntoView()">
 
-    <div class="footer">
-        MADE WITH RESPECT, REGRET & LOTS OF SINCERITY ❤️
+            Let's go back in time ✨
+
+        </button>
+
     </div>
 
 </div>
 
+
+<!-- OUR MEMORIES -->
+
+<section id="memories">
+
+    <h2 class="section-title">
+        Our Little Memories
+    </h2>
+
+    <p class="subtitle">
+        Some dates, some moments and someone very special...
+    </p>
+
+    <div class="timeline">
+
+
+        <!-- FIRST MEETING -->
+
+        <div class="memory">
+
+            <div class="memory-card">
+
+                <div class="memory-date">
+                    24 October ❤️
+                </div>
+
+                <h3>The First Meeting</h3>
+
+                <p>
+                    24 October... hamari first meeting.
+                    <br><br>
+
+                    Mausam baarish wala tha,
+                    cookies li thi...
+                    aur saath mein Naman bhi tha,
+                    hamara personal bodyguard 😂
+                    <br><br>
+
+                    Pata nahi tha ki ek normal si meeting
+                    itni special memories ki beginning ban jayegi.
+                    <br><br>
+
+                    Who knew that day would become
+                    one of my favourite memories?
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- DAILY WALKS -->
+
+        <div class="memory">
+
+            <div class="memory-card">
+
+                <div class="memory-date">
+                    A New Beginning 🚶
+                </div>
+
+                <h3>Our Daily Walks</h3>
+
+                <p>
+                    Fir shuru hui hamari daily walks...
+                    <br><br>
+
+                    Roz milna, saath chalna,
+                    baatein karna aur woh chhote-chhote moments.
+                    <br><br>
+
+                    Kab ye walks meri daily routine ka
+                    favourite part ban gayi, pata hi nahi chala.
+                    <br><br>
+
+                    Maybe I started waiting for these walks
+                    more than I ever realized. ❤️
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- WHITE COAT CEREMONY -->
+
+        <div class="memory">
+
+            <div class="memory-card">
+
+                <div class="memory-date">
+                    White Coat Ceremony 🤍
+                </div>
+
+                <h3>That Special Day</h3>
+
+                <p>
+                    White Coat Ceremony par aapko kheench kar
+                    apne saath leke aana...
+                    <br><br>
+
+                    Saath mein pictures click karwana,
+                    woh moments aur woh smiles.
+                    <br><br>
+
+                    Honestly, woh pictures sirf pictures nahi thi,
+                    mere favourite moments mein se ek thi.
+                    <br><br>
+
+                    That day was beautiful because you were there.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- DIWALI -->
+
+        <div class="memory">
+
+            <div class="memory-card">
+
+                <div class="memory-date">
+                    Diwali Night 🪔
+                </div>
+
+                <h3>A Night to Remember</h3>
+
+                <p>
+                    Diwali night...
+                    <br><br>
+
+                    Woh couple pictures,
+                    saath mein dance aur woh beautiful moments.
+                    <br><br>
+
+                    Lights toh poore aasman mein thi,
+                    but meri favourite light uss raat
+                    tumhari smile thi. ❤️
+                    <br><br>
+
+                    I wish I could relive that night once again.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MY BIRTHDAY -->
+
+        <div class="memory">
+
+            <div class="memory-card">
+
+                <div class="memory-date">
+                    My Birthday 🎂❤️
+                </div>
+
+                <h3>A Birthday I'll Never Forget</h3>
+
+                <p>
+                    Mera birthday...
+                    aur woh late-night video call.
+                    <br><br>
+
+                    Tumse baat karna,
+                    tumhari smile dekhna
+                    aur video call late night tak... 🥹
+                    <br><br>
+
+                    Pata nahi tumhare liye woh kitna normal tha,
+                    but mere liye woh moment bahut special tha.
+                    <br><br>
+
+                    Birthday toh mera tha Himani,
+                    but gift tumhari woh late night talk. 😭❤️
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PARK AND CANTEEN -->
+
+        <div class="memory">
+
+            <div class="memory-card">
+
+                <div class="memory-date">
+                    Our Little Moments 🌙
+                </div>
+
+                <h3>Park, Canteen & Holding Hands</h3>
+
+                <p>
+                    Raat ko park mein saath baithna...
+                    <br><br>
+
+                    Canteen mein saath time spend karna...
+                    aur haath pakad kar chalna.
+                    <br><br>
+
+                    Woh late-night conversations,
+                    woh silence bhi comfortable lagna
+                    aur tumhara mere saath hona.
+                    <br><br>
+
+                    Koi fancy date nahi thi,
+                    bas tum thi aur main...
+                    aur mere liye wahi sabse beautiful feeling thi. 🥹❤️
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEELINGS -->
+
+<section class="quote">
+
+    <div class="heart">♥</div>
+
+    <p>
+        "I don't know what the future holds,
+        but I know that these little moments
+        with you will always have a special place
+        in my heart."
+    </p>
+
+    <div class="small">
+        Some feelings are difficult to explain...
+    </div>
+
+</section>
+
+
+<!-- CONFESSION -->
+
+<section class="confession">
+
+    <div class="confession-content">
+
+        <div class="small">
+            Something I never said properly...
+        </div>
+
+        <h2>
+            Himani, Please Listen Once ❤️
+        </h2>
+
+        <p>
+
+            Hum friends nahi hain...
+            <br>
+            Ye baat aapko bhi pata hai aur mujhe bhi.
+            <br><br>
+
+            Pata nahi humare beech jo bhi tha,
+            woh kab itna special ban gaya.
+            <br><br>
+
+            Lekin ab aap mujhse bahut door ho rahi ho...
+            <br><br>
+
+            Na pehle ki tarah baat hoti hai,
+            na mere messages dekhti ho,
+            na pata chalta hai ki aapke dil mein kya chal raha hai.
+            <br><br>
+
+            Aur sach kahun Himani,
+            mujhe ye sab bahut hurt karta hai.
+            <br><br>
+
+            Main aaj bhi un baarish wale dinon ko yaad karta hoon,
+            woh cookies, daily walks,
+            White Coat Ceremony,
+            Diwali ki pictures,
+            mera birthday,
+            park mein raat ko baithna
+            aur aapka haath pakad kar chalna.
+            <br><br>
+
+            Shayad aapke liye ye sirf kuch memories hongi,
+            but mere liye ye meri life ke sabse beautiful moments hain.
+
+        </p>
+
+
+        <div class="big-love">
+            I Miss You, Himani 🥺
+        </div>
+
+
+        <button class="reveal-btn" onclick="revealLove()">
+
+            Please read my last words... 💌
+
+        </button>
+
+
+        <!-- FINAL MESSAGE -->
+
+        <div class="final-message" id="finalMessage">
+
+            <h2>
+                Please Maan Jao Na 😭❤️
+            </h2>
+
+            <p>
+
+                Himani, I really like you.
+                <br><br>
+
+                Main aapse koi explanation nahi maang raha,
+                na hi aap par koi pressure daalna chahta hoon.
+                <br><br>
+
+                Bas ek baar pehle ki tarah baat kar lo na...
+                mujhe aapki bahut yaad aati hai.
+                <br><br>
+
+                Agar mujhse koi galti hui hai,
+                toh please bata dena.
+                Main samajhne aur sudharne ki koshish karunga.
+                <br><br>
+
+                Main aapko khona nahi chahta,
+                lekin aapki feelings aur aapki space ki bhi respect karta hoon.
+                <br><br>
+
+                Mujhe bas itna chahiye ki bs aap mere paas vapis aa jaoo ( cookie 🍪) 😭🫶
+                <br><br>
+
+                <strong>
+                    I REALLY LIKE YOU, HIMANI. ❤️
+                </strong>
+
+                <br><br>
+
+                Pata nahi aapke dil mein mere liye
+                ab bhi kuch hai ya nahi...
+                <br><br>
+
+                Lekin mere dil mein aapke liye
+                jo feelings hain, woh sach hain.
+                <br><br>
+
+                Please, agar aap comfortable ho,
+                toh ek baar mujhse baat kar lena.
+                <br><br>
+
+                I miss those little moments.
+                I miss your smile.
+                And honestly, I miss you. 🥹
+                <br><br>
+
+                Aur haan, itna emotional mat karna mujhe,
+                warna sach mein ro dunga. 😭🥲
+
+            </p>
+
+            <div class="big-love">
+                You are special to me, Himani. ❤️
+            </div>
+
+            <div class="heart">
+                ♥
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    Made with lots of feelings, just for Himani ❤️
+
+    <br>
+
+    Every memory has a little piece of my heart.
+
+    <br><br>
+
+    Some memories never fade. ✨
+
+</footer>
+
+
 <script>
-const particles = document.getElementById("particles");
 
-const symbols = ["❤️", "💗", "💕", "🌸", "✨", "🥺"];
+// SCROLL REVEAL ANIMATION
 
-function createParticle() {
-    const p = document.createElement("div");
+const memories = document.querySelectorAll('.memory');
 
-    p.className = "particle";
-    p.innerText = symbols[
-        Math.floor(Math.random() * symbols.length)
-    ];
+const observer = new IntersectionObserver(entries => {
 
-    p.style.left = Math.random() * 100 + "vw";
-    p.style.fontSize = (15 + Math.random() * 20) + "px";
-    p.style.animationDuration = (5 + Math.random() * 6) + "s";
+    entries.forEach(entry => {
 
-    particles.appendChild(p);
+        if (entry.isIntersecting) {
 
-    setTimeout(() => {
-        p.remove();
-    }, 11000);
-}
+            entry.target.classList.add('show');
 
-setInterval(createParticle, 450);
-createParticle();
+        }
 
-function showSorry() {
-    const box = document.getElementById("forgiveness");
+    });
 
-    box.style.display = "block";
+}, {
+    threshold: 0.15
+});
 
-    document.querySelector("button").innerText =
-        "Thank You, Sir ❤️";
+memories.forEach(memory => {
 
-    // Special celebration
-    for (let i = 0; i < 40; i++) {
-        setTimeout(createParticle, i * 60);
+    observer.observe(memory);
+
+});
+
+
+// FINAL CONFESSION BUTTON
+
+function revealLove() {
+
+    const message = document.getElementById('finalMessage');
+
+    message.style.display = 'block';
+
+    message.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+
+    // Heart celebration
+
+    for (let i = 0; i < 35; i++) {
+
+        setTimeout(createHeart, i * 100);
+
     }
 
-    box.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-    });
 }
+
+
+// FLOATING HEART ANIMATION
+
+function createHeart() {
+
+    const heart = document.createElement('div');
+
+    heart.className = 'floating-heart';
+
+    const heartTypes = [
+        '❤️',
+        '💕',
+        '💗',
+        '💖',
+        '🥹',
+        '💋'
+    ];
+
+    heart.innerHTML =
+        heartTypes[Math.floor(Math.random() * heartTypes.length)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + 'px';
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 8000);
+
+}
+
+
+// OCCASIONAL FLOATING HEARTS
+
+setInterval(createHeart, 1000);
+
 </script>
 
 </body>
