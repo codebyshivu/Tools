@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truck Driver Simulator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#17202b;
+  font-family:Arial,sans-serif;
+  color:white;
+  overflow:hidden;
+  touch-action:none;
+}
+#game{
+  display:block;
+  width:100%;
+  height:100vh;
+  background:#579c42;
+}
+.hud{
+  position:absolute;
+  top:12px;left:12px;right:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  pointer-events:none;
+}
+.panel{
+  background:#101820dd;
+  border:1px solid #ffffff44;
+  border-radius:10px;
+  padding:10px 13px;
+  font-size:13px;
+  line-height:1.7;
+}
+.panel strong{color:#ffd34e}
+.controls{
+  position:absolute;
+  bottom:20px;left:0;right:0;
+  display:flex;
+  justify-content:space-between;
+  padding:0 22px;
+  align-items:end;
+}
+.control-group{display:flex;gap:12px}
+button{
+  border:2px solid #ffffff66;
+  background:#17212ddd;
+  color:white;
+  border-radius:15px;
+  font-size:23px;
+  font-weight:bold;
+  width:65px;height:65px;
+  cursor:pointer;
+  user-select:none;
+  touch-action:none;
+}
+button:active{background:#e5a900}
+#pause{width:auto;height:42px;font-size:14px;padding:0 15px}
+.overlay{
+  position:absolute;
+  inset:0;
+  background:#000b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  z-index:5;
+}
+.menu{
+  background:#182532;
+  border:2px solid #e9b83d;
+  padding:30px;
+  border-radius:20px;
+  width:min(90%,380px);
+}
+.menu h1{color:#ffc83d;margin-bottom:12px}
+.menu p{color:#ddd;line-height:1.6;margin-bottom:20px}
+.menu button{
+  width:auto;height:auto;
+  padding:13px 25px;
+  background:#e5a900;
+  color:#111;
+  font-size:17px;
+}
+.hidden{display:none}
+@media(max-width:500px){
+ .panel{font-size:11px;padding:7px}
+ button{width:58px;height:58px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<div class="hud">
+  <div class="panel">
+    🚛 <strong>TRUCK SIMULATOR</strong><br>
+    Speed: <strong id="speed">0</strong> km/h<br>
+    Distance: <strong id="distance">0.0</strong> km
+  </div>
+  <div class="panel">
+    🪙 Coins: <strong id="coins">0</strong><br>
+    ⛽ Fuel: <strong id="fuel">100</strong>%<br>
+    Score: <strong id="score">0</strong>
+    <br><button id="pause">Ⅱ PAUSE</button>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="control-group">
+    <button id="left">◀</button>
+    <button id="right">▶</button>
+  </div>
+  <div class="control-group">
+    <button id="brake">▼</button>
+    <button id="accelerate">▲</button>
+  </div>
+</div>
+
+<div class="overlay" id="menu">
+  <div class="menu">
+    <h1>🚛 TRUCK DRIVER</h1>
+    <p>
+      Welcome, Driver!<br>
+      Drive your truck on the highway.<br>
+      Avoid traffic and collect coins.<br><br>
+      Use arrow keys or touch controls.
+    </p>
+    <button id="start">START ENGINE</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="gameover">
+  <div class="menu">
+    <h1>GAME OVER!</h1>
+    <p id="result"></p>
+    <button id="restart">DRIVE AGAIN</button>
+  </div>
+</div>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+let W,H;
+function resize(){
+  W=canvas.width=innerWidth;
+  H=canvas.height=innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+let truck, traffic, coins, roadOffset;
+let speed,distance,fuel,score,coinCount;
+let running=false,paused=false;
+let spawnTimer=0,coinTimer=0;
+let lastTime=0;
+
+const keys={left:false,right:false,accelerate:false,brake:false};
+
+function reset(){
+  truck={x:0.5,y:0.79,w:38,h:72};
+  traffic=[];
+  coins=[];
+  roadOffset=0;
+  speed=0;
+  distance=0;
+  fuel=100;
+  score=0;
+  coinCount=0;
+  spawnTimer=0;
+  coinTimer=0;
+  paused=false;
+  running=true;
+  document.getElementById("menu").classList.add("hidden");
+  document.getElementById("gameover").classList.add("hidden");
+}
+
+function road(){
+  const cx=W/2;
+  const rw=Math.min(W*.75,600);
+  const left=cx-rw/2;
+
+  // Grass
+  ctx.fillStyle="#579c42";
+  ctx.fillRect(0,0,W,H);
+
+  // Side scenery
+  for(let i=-1;i<10;i++){
+    let y=((i*110+roadOffset*0.6)%(H+110));
+    ctx.fillStyle="#245d30";
+    ctx.beginPath();
+    ctx.arc(left-35,y,17,0,Math.PI*2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(left+rw+35,y+45,19,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  // Road
+  ctx.fillStyle="#45494d";
+  ctx.fillRect(left,0,rw,H);
+
+  // Road edges
+  ctx.fillStyle="#eeeecc";
+  ctx.fillRect(left+5,0,5,H);
+  ctx.fillRect(left+rw-10,0,5,H);
+
+  // Lane markings
+  ctx.fillStyle="#fff";
+  const lane=rw/3;
+  for(let j=1;j<3;j++){
+    for(let y=-90;y<H;y+=100){
+      let yy=(y+roadOffset)%H;
+      ctx.fillRect(left+lane*j-3,yy,6,48);
+    }
+  }
+  return {left,rw,lane};
+}
+
+function drawTruck(x,y,w,h,color){
+  ctx.save();
+  ctx.translate(x,y);
+
+  // Shadow
+  ctx.fillStyle="#0006";
+  ctx.fillRect(-w/2+3,5,w,h);
+
+  // Wheels
+  ctx.fillStyle="#151515";
+  ctx.fillRect(-w/2-4,12,7,17);
+  ctx.fillRect(w/2-3,12,7,17);
+  ctx.fillRect(-w/2-4,h-22,7,17);
+  ctx.fillRect(w/2-3,h-22,7,17);
+
+  // Trailer
+  ctx.fillStyle=color;
+  ctx.fillRect(-w/2,-h/2,w,h*.62);
+  ctx.strokeStyle="#ffffff66";
+  ctx.strokeRect(-w/2+3,-h/2+3,w-6,h*.62-6);
+
+  // Cab
+  ctx.fillStyle="#dce7ec";
+  ctx.fillRect(-w/2+3,h*.12,w-6,h*.34);
+
+  // Windshield
+  ctx.fillStyle="#255b78";
+  ctx.fillRect(-w/2+6,h*.15,w-12,h*.17);
+
+  // Front lights
+  ctx.fillStyle="#ffe5a0";
+  ctx.fillRect(-w/2+3,h*.42,8,5);
+  ctx.fillRect(w/2-11,h*.42,8,5);
+
+  // Grill
+  ctx.fillStyle="#333";
+  ctx.fillRect(-9,h*.39,18,5);
+
+  ctx.restore();
+}
+
+function drawCar(car){
+  ctx.save();
+  ctx.translate(car.x,car.y);
+  ctx.fillStyle="#171717";
+  ctx.fillRect(-17,-23,5,15);
+  ctx.fillRect(12,-23,5,15);
+  ctx.fillRect(-17,10,5,15);
+  ctx.fillRect(12,10,5,15);
+  ctx.fillStyle=car.color;
+  ctx.fillRect(-15,-27,30,55);
+  ctx.fillStyle="#8cd4eb";
+  ctx.fillRect(-11,-17,22,12);
+  ctx.fillStyle="#111";
+  ctx.fillRect(-11,4,22,10);
+  ctx.fillStyle="#ffedb0";
+  ctx.fillRect(-13,-26,6,4);
+  ctx.fillRect(7,-26,6,4);
+  ctx.restore();
+}
+
+function drawCoin(c){
+  ctx.fillStyle="#ffbd22";
+  ctx.beginPath();
+  ctx.arc(c.x,c.y,11,0,Math.PI*2);
+  ctx.fill();
+  ctx.strokeStyle="#fff0a1";
+  ctx.lineWidth=3;
+  ctx.stroke();
+  ctx.fillStyle="#9a6400";
+  ctx.font="bold 13px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("$",c.x,c.y+5);
+}
+
+function spawnTraffic(r){
+  const lane=Math.floor(Math.random()*3);
+  traffic.push({
+    x:r.left+r.lane*(lane+.5),
+    y:-60,
+    color:["#df4439","#3289df","#e6d34a","#9d64c9"][Math.floor(Math.random()*4)],
+    speed:Math.random()*1.5+.8
+  });
+}
+
+function spawnCoin(r){
+  const lane=Math.floor(Math.random()*3);
+  coins.push({
+    x:r.left+r.lane*(lane+.5),
+    y:-20
+  });
+}
+
+function collision(a,b){
+  return Math.abs(a.x-b.x)<27 && Math.abs(a.y-b.y)<48;
+}
+
+function update(dt){
+  if(!running||paused)return;
+
+  const frame=dt/16.67;
+  const r=road();
+
+  if(keys.accelerate)speed+=.12*frame;
+  else speed-=.035*frame;
+
+  if(keys.brake)speed-=.2*frame;
+  speed=Math.max(0,Math.min(150,speed));
+
+  const steer=4.2*frame;
+  if(keys.left)truck.x-=steer/W;
+  if(keys.right)truck.x+=steer/W;
+
+  truck.x=Math.max((r.left+25)/W,Math.min((r.left+r.rw-25)/W,truck.x));
+
+  roadOffset=(roadOffset+speed*.09*frame)%H;
+  distance+=speed*frame/36000;
+  fuel-=speed*.000015*frame;
+
+  spawnTimer+=dt;
+  coinTimer+=dt;
+
+  if(spawnTimer>Math.max(600,1800-speed*5)){
+    spawnTraffic(r);
+    spawnTimer=0;
+  }
+
+  if(coinTimer>1800){
+    spawnCoin(r);
+    coinTimer=0;
+  }
+
+  traffic.forEach(car=>{
+    car.y+=(2+speed*.055)*frame*car.speed;
+    if(collision({x:truck.x*W,y:truck.y*H},car)){
+      endGame();
+    }
+  });
+  traffic=traffic.filter(c=>c.y<H+80);
+
+  coins.forEach(c=>{
+    c.y+=(2+speed*.055)*frame;
+    if(!c.collected&&collision({x:truck.x*W,y:truck.y*H},c)){
+      c.collected=true;
+      coinCount++;
+      score+=100;
+    }
+  });
+  coins=coins.filter(c=>c.y<H+30&&!c.collected);
+
+  score+=Math.floor(speed*frame*.02);
+
+  if(fuel<=0){
+    fuel=0;
+    speed=Math.max(0,speed-.2*frame);
+    if(speed===0)endGame();
+  }
+
+  document.getElementById("speed").textContent=Math.round(speed);
+  document.getElementById("distance").textContent=distance.toFixed(2);
+  document.getElementById("fuel").textContent=Math.ceil(fuel);
+  document.getElementById("coins").textContent=coinCount;
+  document.getElementById("score").textContent=score;
+}
+
+function render(){
+  const r=road();
+
+  traffic.forEach(drawCar);
+  coins.forEach(drawCoin);
+
+  drawTruck(
+    truck.x*W,
+    truck.y*H,
+    43,82,
+    "#d53b25"
+  );
+
+  // Speed glow
+  if(speed>100){
+    ctx.fillStyle="#ffffff0b";
+    ctx.fillRect(0,0,W,H);
+  }
+}
+
+function endGame(){
+  if(!running)return;
+  running=false;
+  document.getElementById("result").innerHTML=
+    "Distance: "+distance.toFixed(2)+" km<br>"+
+    "Coins: "+coinCount+"<br>"+
+    "Score: "+score;
+  document.getElementById("gameover").classList.remove("hidden");
+}
+
+function loop(time){
+  const dt=Math.min(time-lastTime||16,50);
+  lastTime=time;
+  update(dt);
+  if(truck)render();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// Keyboard controls
+window.addEventListener("keydown",e=>{
+  if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();
+  if(e.key==="ArrowLeft"||e.key==="a")keys.left=true;
+  if(e.key==="ArrowRight"||e.key==="d")keys.right=true;
+  if(e.key==="ArrowUp"||e.key==="w")keys.accelerate=true;
+  if(e.key==="ArrowDown"||e.key==="s")keys.brake=true;
+});
+window.addEventListener("keyup",e=>{
+  if(e.key==="ArrowLeft"||e.key==="a")keys.left=false;
+  if(e.key==="ArrowRight"||e.key==="d")keys.right=false;
+  if(e.key==="ArrowUp"||e.key==="w")keys.accelerate=false;
+  if(e.key==="ArrowDown"||e.key==="s")keys.brake=false;
+});
+
+// Touch and mouse controls
+function hold(id,key){
+  const btn=document.getElementById(id);
+  btn.addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    keys[key]=true;
+    btn.setPointerCapture(e.pointerId);
+  });
+  function release(){
+    keys[key]=false;
+  }
+  btn.addEventListener("pointerup",release);
+  btn.addEventListener("pointercancel",release);
+  btn.addEventListener("lostpointercapture",release);
+}
+hold("left","left");
+hold("right","right");
+hold("accelerate","accelerate");
+hold("brake","brake");
+
+document.getElementById("start").onclick=reset;
+document.getElementById("restart").onclick=reset;
+
+document.getElementById("pause").onclick=()=>{
+  if(!running)return;
+  paused=!paused;
+  document.getElementById("pause").textContent=paused?"▶ RESUME":"Ⅱ PAUSE";
+};
+
+// Initial truck preview
+truck={x:.5,y:.79,w:38,h:72};
+</script>
+</body>
+</html>
