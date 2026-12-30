@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Himani ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #e7bd77;
+    --dark: #10141e;
+    --light: #f7f2e9;
+    --muted: #b5b7c1;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark);
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+    radial-gradient(circle at 20% 20%, #27344c 0%, transparent 35%),
+    radial-gradient(circle at 80% 80%, #3b2638 0%, transparent 35%),
+    linear-gradient(135deg, #10141e, #171c2a, #10141e);
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* INTRO */
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.intro-content {
+    max-width: 750px;
+    animation: fadeUp 1.5s ease;
+}
+
+.small-label {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.intro-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 85px);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.intro-content h1 span {
+    color: var(--gold);
+}
+
+.intro-content p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+    max-width: 550px;
+    margin: auto;
+}
+
+.gold-line {
+    width: 75px;
+    height: 2px;
+    background: var(--gold);
+    margin: 28px auto;
+}
+
+.main-btn {
+    padding: 15px 32px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    letter-spacing: 1px;
+    border-radius: 40px;
+    margin-top: 35px;
+    transition: .4s;
+}
+
+.main-btn:hover {
+    background: var(--gold);
+    color: #151923;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 35px #e7bd7733;
+}
+
+/* COUNTDOWN */
+
+#countdown {
+    display: none;
+    flex-direction: column;
+}
+
+.year {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 12vw, 125px);
+    color: var(--gold);
+    margin: 20px 0;
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.time-box {
+    width: 85px;
+    padding: 18px 8px;
+    background: #ffffff0c;
+    border: 1px solid #ffffff22;
+    border-radius: 12px;
+}
+
+.time-box strong {
+    display: block;
+    font-size: 27px;
+    color: var(--gold);
+}
+
+.time-box small {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* STORY */
+
+#story {
+    display: none;
+    padding: 100px 20px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 6vw, 55px);
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.memory-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.memory {
+    display: none;
+    text-align: center;
+    padding: 50px 30px;
+    border: 1px solid #ffffff18;
+    background: linear-gradient(135deg, #ffffff0c, #ffffff04);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px #00000025;
+    animation: memoryIn .8s ease;
+}
+
+.memory.active {
+    display: block;
+}
+
+.memory-number {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.memory-icon {
+    font-size: 55px;
+    margin-bottom: 25px;
+}
+
+.memory h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 5vw, 38px);
+    margin-bottom: 22px;
+}
+
+.memory p {
+    color: #c2c3cc;
+    font-size: 14px;
+    line-height: 2.2;
+    max-width: 650px;
+    margin: auto;
+}
+
+.memory-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    border: 1px solid #e7bd7766;
+    padding: 12px 25px;
+    background: transparent;
+    color: var(--gold);
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.nav-btn:hover {
+    background: var(--gold);
+    color: #111;
+}
+
+.progress {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 35px;
+}
+
+.dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 10px;
+    background: #555966;
+    transition: .4s;
+}
+
+.dot.active {
+    width: 30px;
+    background: var(--gold);
+}
+
+/* PERSONAL MESSAGE */
+
+#letter {
+    display: none;
+    padding: 100px 22px;
+    text-align: center;
+}
+
+.letter-content {
+    max-width: 780px;
+    margin: auto;
+    padding: 45px 30px;
+    background: #ffffff09;
+    border: 1px solid #ffffff18;
+    border-radius: 20px;
+    animation: fadeUp 1s ease;
+}
+
+.letter-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: clamp(32px, 6vw, 48px);
+    margin-bottom: 30px;
+}
+
+.letter-content p {
+    color: #c9cad2;
+    line-height: 2.2;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* FINAL */
+
+#final {
+    display: none;
+    min-height: 100vh;
+    text-align: center;
+    padding: 70px 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.final-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 8vw, 85px);
+    color: var(--gold);
+    line-height: 1.25;
+    animation: glow 2s infinite alternate;
+}
+
+.cookie {
+    font-size: 90px;
+    margin: 25px;
+    animation: bounce 2s infinite;
+}
+
+.final-message {
+    max-width: 650px;
+    color: #c5c6cf;
+    font-size: 14px;
+    line-height: 2.2;
+    margin: 20px auto;
+}
+
+.treat-card {
+    margin-top: 35px;
+    max-width: 550px;
+    padding: 30px 25px;
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    background: #e7bd7710;
+}
+
+.treat-card h3 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.treat-card p {
+    font-size: 13px;
+    color: #d0d0d6;
+    line-height: 2;
+}
+
+.signature {
+    color: var(--gold);
+    margin-top: 45px;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #858997;
+    font-size: 11px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes memoryIn {
+    from { opacity: 0; transform: translateY(25px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #e7bd7733; }
+    to { text-shadow: 0 0 35px #e7bd7799; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@media(max-width: 600px) {
+    .memory { padding: 40px 20px; }
+    .time-box { width: 68px; }
+    .time-box strong { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<canvas id="particles"></canvas>
+
+<!-- INTRO -->
+
+<section class="screen" id="intro">
+    <div class="intro-content">
+
+        <div class="small-label">A SPECIAL NEW YEAR EXPERIENCE</div>
+
+        <h1>To Someone<br> <span>Special.</span></h1>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Some people enter our lives unexpectedly
+            and slowly become an unforgettable part of our journey.
+            This little surprise is dedicated to one such person.
+        </p>
+
+        <button class="main-btn" onclick="startExperience()">
+            BEGIN OUR STORY →
+        </button>
+
+        <p style="margin-top:30px;color:#777;font-size:11px;">
+            A little something for Himani ❤️
+        </p>
+
+    </div>
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="screen" id="countdown">
+
+    <div class="intro-content">
+
+        <div class="small-label">ONE YEAR ENDS · ANOTHER BEGINS</div>
+
+        <h2 style="font-family:'Playfair Display';font-size:35px;">
+            Leaving behind <span style="color:var(--gold)">2026</span>
+        </h2>
+
+        <div class="year">2027</div>
+
+        <p>
+            A new chapter, new opportunities,
+            new achievements and hopefully
+            many more beautiful memories together.
+        </p>
+
+        <div class="timer">
+
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p style="margin-top:30px;color:var(--gold);">
+            Something special is waiting for you, Himani...
+        </p>
+
+    </div>
+
+</section>
+
+<!-- MEMORIES -->
+
+<section id="story">
+
+    <div class="section-heading">
+
+        <div class="small-label">A FEW CHAPTERS OF OUR JOURNEY</div>
+
+        <h2>Our Little Story ❤️</h2>
+
+        <p>Five memories, countless feelings and one beautiful bond.</p>
+
+    </div>
+
+    <div class="memory-container">
+
+        <div class="memory active">
+
+            <div class="memory-number">MEMORY 01 / 05</div>
+
+            <div class="memory-icon">🧬</div>
+
+            <h3>How It All Began</h3>
+
+            <p>
+                It all started on 15th October, World Anatomy Day.
+
+                But our official meeting happened on 24th October,
+                in the evening, with rainy weather and cookies
+                being the reason behind that little beginning.
+
+                Who knew that something as simple as cookies
+                would become such a sweet part of our story?
+
+                Sometimes the best connections begin in the
+                most unexpected ways.
+            </p>
+
+        </div>
+
+        <div class="memory">
+
+            <div class="memory-number">MEMORY 02 / 05</div>
+
+            <div class="memory-icon">🚶‍♀️</div>
+
+            <h3>Time, Walks & Little Moments</h3>
+
+            <p>
+                Slowly, we started spending more time together.
+
+                Walking, doing classwork, discussing things
+                and sharing those little moments that made
+                ordinary days special.
+
+                Thank you for being there during that time.
+                You were the one who made me realise that
+                I could actually do anything if I believed in myself.
+
+                Your encouragement meant more than you probably know.
+            </p>
+
+        </div>
+
+        <div class="memory">
+
+            <div class="memory-number">MEMORY 03 / 05</div>
+
+            <div class="memory-icon">📚</div>
+
+            <h3>Managing Everything Together</h3>
+
+            <p>
+                Classes, assignments, practicals, deadlines
+                and all the academic chaos!
+
+                Somehow, we managed our workload and
+                kept moving forward.
+
+                There were so many things happening around us,
+                but working together made things easier.
+
+                We both know that we are capable of doing
+                much more than we sometimes imagine.
+            </p>
+
+        </div>
+
+        <div class="memory">
+
+            <div class="memory-number">MEMORY 04 / 05</div>
+
+            <div class="memory-icon">🤍</div>
+
+            <h3>Your Care Meant Everything</h3>
+
+            <p>
+                You started caring for me in ways I will
+                always appreciate.
+
+                And honestly, I feel that I couldn't care
+                for you as much as you cared for me.
+
+                Slowly, time moved forward. We both got busy,
+                many things happened, classes became hectic
+                and there was a little distance between us.
+
+                But I believe our bond, whether in work,
+                friendship or anything else, is stronger
+                than these temporary situations.
+
+                We don't always need to prove or express everything.
+            </p>
+
+        </div>
+
+        <div class="memory">
+
+            <div class="memory-number">MEMORY 05 / 05</div>
+
+            <div class="memory-icon">✨</div>
+
+            <h3>Thank You, Himani!</h3>
+
+            <p>
+                Thank you for everything you have done.
+                For your time, your support, your care,
+                your encouragement and all those little
+                things that might seem ordinary to you.
+
+                I once shared my feelings with you.
+                When you told me that we were friends,
+                I understood your perspective and took
+                a step back, respecting what you felt.
+
+                But that doesn't change the fact that
+                you are a very special person to me.
+
+                If there is something you need and it is
+                possible for me to bring or arrange,
+                I'll always try my best.
+
+                I genuinely want to see you happy and
+                successful in the coming years.
+            </p>
+
+        </div>
+
+        <div class="memory-navigation">
+
+            <button class="nav-btn" id="prevBtn" onclick="changeMemory(-1)">
+                ← Previous
+            </button>
+
+            <span id="memoryCount" style="color:#aaa;font-size:12px;">
+                01 / 05
+            </span>
+
+            <button class="nav-btn" id="nextBtn" onclick="changeMemory(1)">
+                Next →
+            </button>
+
+        </div>
+
+        <div class="progress" id="progress"></div>
+
+    </div>
+
+</section>
+
+<!-- HEARTFELT LETTER -->
+
+<section id="letter">
+
+    <div class="letter-content">
+
+        <div class="small-label">SOMETHING FROM MY HEART</div>
+
+        <h2>Dear Himani,</h2>
+
+        <p>
+            Life gets busy. People get occupied with their own
+            responsibilities, classes, goals and problems.
+            Sometimes we don't get enough time to talk,
+            but that doesn't mean every connection becomes weaker.
+        </p>
+
+        <p>
+            I believe our bonding is much more meaningful
+            than anything that needs to be explained in front
+            of others. Whether it is friendship, studies or work,
+            I hope we continue supporting each other.
+        </p>
+
+        <p>
+            I wish that in 2027, we do lots of work together,
+            achieve great things in our studies and set a
+            perfect example that two people can accomplish
+            anything with dedication, understanding and teamwork.
+        </p>
+
+        <p>
+            And one more thing: no matter what happens between us,
+            let's always maintain our understanding and respect.
+            Whatever personal matters we have, let's keep them
+            private and never let them affect our professionalism
+            or create unnecessary situations in class.
+        </p>
+
+        <p>
+            I hope this bond stays strong in the coming years.
+            More achievements, more teamwork, more laughter
+            and many more memories to create.
+        </p>
+
+        <div class="gold-line"></div>
+
+        <p style="color:var(--gold);font-size:16px;">
+            Here's to our friendship, our growth and our journey!
+        </p>
+
+    </div>
+
+    <div style="text-align:center;margin-top:35px;">
+        <button class="main-btn" onclick="showFinal()">
+            ONE LAST THING... ❤️
+        </button>
+    </div>
+
+</section>
+
+<!-- FINAL WISH -->
+
+<section id="final">
+
+    <div class="small-label">A NEW CHAPTER BEGINS</div>
+
+    <h1 class="final-title">
+        Happy New Year<br>Himani!
+    </h1>
+
+    <div class="cookie">🍪</div>
+
+    <h2 style="font-family:'Playfair Display';font-size:35px;color:#fff;">
+        Happy New Year, Cookie!
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <p class="final-message">
+
+        May 2027 bring you endless happiness,
+        good health, success, peace and everything
+        you have been working so hard for.
+
+        Keep smiling, keep growing and never stop
+        believing in yourself.
+
+        And remember, you have someone who genuinely
+        wishes to see you achieve great things.
+
+    </p>
+
+    <div class="treat-card">
+
+        <div style="font-size:40px;margin-bottom:15px;">🍰☕</div>
+
+        <h3>And I Have Just ONE Request!</h3>
+
+        <p>
+            4th January ko canteen mein meri taraf se
+            aapke liye ek special treat hogi!
+
+            So please mana mat karna...
+
+            <br><br>
+
+            <strong style="color:var(--gold);font-size:15px;">
+                As a friend, it's a little New Year treat! ❤️
+            </strong>
+
+            <br><br>
+
+            No excuses allowed. Deal? 😄
+        </p>
+
+        <button class="main-btn" onclick="celebrate()">
+            IT'S A DEAL! 🍪
+        </button>
+
+    </div>
+
+    <div class="signature">
+        With lots of good wishes,<br>
+        Your Friend ❤️
+    </div>
+
+    <footer>
+        Made with appreciation, respect and lots of memories.
+        <br> A little website, for someone special.
+    </footer>
+
+</section>
+
+<script>
+
+// PARTICLE BACKGROUND
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+
+for(let i = 0; i < 65; i++) {
+    particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: Math.random() * 2 + 1,
+        speed: Math.random() * 0.5 + 0.1
+    });
+}
+
+function animateParticles() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(231,189,119,0.5)";
+        ctx.fill();
+
+        p.y -= p.speed;
+
+        if(p.y < 0) {
+            p.y = canvas.height;
+            p.x = Math.random() * canvas.width;
+        }
+
+    });
+
+    requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
+
+
+// INTRO AND COUNTDOWN
+
+let countdownInterval;
+
+function startExperience() {
+
+    document.getElementById("intro").style.display = "none";
+
+    // January 1, 2027 at midnight, Indian Standard Time
+    const target = new Date("2027-01-01T00:00:00+05:30").getTime();
+
+    document.getElementById("countdown").style.display = "flex";
+
+    function updateCountdown() {
+
+        const now = Date.now();
+        const distance = target - now;
+
+        if(distance <= 0) {
+
+            clearInterval(countdownInterval);
+            openStory();
+            return;
+
+        }
+
+        const days = Math.floor(distance / (1000*60*60*24));
+        const hours = Math.floor((distance / (1000*60*60)) % 24);
+        const minutes = Math.floor((distance / (1000*60)) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        document.getElementById("days").textContent =
+            String(days).padStart(2, "0");
+
+        document.getElementById("hours").textContent =
+            String(hours).padStart(2, "0");
+
+        document.getElementById("minutes").textContent =
+            String(minutes).padStart(2, "0");
+
+        document.getElementById("seconds").textContent =
+            String(seconds).padStart(2, "0");
+
+    }
+
+    updateCountdown();
+
+    countdownInterval = setInterval(updateCountdown, 1000);
+
+}
+
+
+// STORY REVEAL
+
+function openStory() {
+
+    clearInterval(countdownInterval);
+
+    document.getElementById("countdown").style.display = "none";
+
+    const story = document.getElementById("story");
+    story.style.display = "block";
+
+    story.scrollIntoView({behavior:"smooth"});
+
+    createProgress();
+
+}
+
+
+// MEMORY NAVIGATION
+
+let currentMemory = 0;
+
+const memories = document.querySelectorAll(".memory");
+
+function createProgress() {
+
+    const progress = document.getElementById("progress");
+
+    progress.innerHTML = "";
+
+    memories.forEach((memory, index) => {
+
+        const dot = document.createElement("div");
+
+        dot.className = "dot";
+
+        if(index === 0) dot.classList.add("active");
+
+        progress.appendChild(dot);
+
+    });
+
+}
+
+function changeMemory(direction) {
+
+    memories[currentMemory].classList.remove("active");
+
+    currentMemory += direction;
+
+    if(currentMemory < 0) currentMemory = 0;
+
+    if(currentMemory >= memories.length) {
+
+        currentMemory = memories.length - 1;
+
+    }
+
+    memories[currentMemory].classList.add("active");
+
+    document.getElementById("memoryCount").textContent =
+        String(currentMemory + 1).padStart(2,"0") + " / 05";
+
+    document.querySelectorAll(".dot").forEach((dot,index) => {
+
+        dot.classList.toggle("active", index === currentMemory);
+
+    });
+
+    document.getElementById("prevBtn").style.opacity =
+        currentMemory === 0 ? "0.4" : "1";
+
+    document.getElementById("nextBtn").textContent =
+        currentMemory === memories.length - 1
+        ? "Continue →"
+        : "Next →";
+
+    if(currentMemory === memories.length - 1) {
+
+        document.getElementById("nextBtn").onclick = function() {
+
+            document.getElementById("story").style.display = "none";
+
+            const letter = document.getElementById("letter");
+            letter.style.display = "block";
+
+            letter.scrollIntoView({behavior:"smooth"});
+
+            this.onclick = () => changeMemory(1);
+
+        };
+
+    } else {
+
+        document.getElementById("nextBtn").onclick =
+            () => changeMemory(1);
+
+    }
+
+}
+
+
+// FINAL REVEAL
+
+function showFinal() {
+
+    document.getElementById("letter").style.display = "none";
+
+    const final = document.getElementById("final");
+
+    final.style.display = "flex";
+
+    final.scrollIntoView({behavior:"smooth"});
+
+    launchConfetti();
+
+}
+
+
+// CONFETTI
+
+function launchConfetti() {
+
+    const emojis = ["✨","❤️","🍪","🎉","💛","🌟"];
+
+    for(let i = 0; i < 55; i++) {
+
+        const element = document.createElement("div");
+
+        element.textContent =
+            emojis[Math.floor(Math.random()*emojis.length)];
+
+        element.style.position = "fixed";
+        element.style.left = Math.random()*100 + "vw";
+        element.style.top = "-30px";
+        element.style.fontSize = "20px";
+        element.style.zIndex = "999";
+        element.style.pointerEvents = "none";
+
+        document.body.appendChild(element);
+
+        const duration = 2500 + Math.random()*3000;
+
+        element.animate([
+
+            { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+
+            {
+                transform: `translateY(${window.innerHeight+100}px) rotate(500deg)`,
+                opacity: 0
+            }
+
+        ], {
+            duration: duration,
+            easing: "ease-in"
+        });
+
+        setTimeout(() => element.remove(), duration);
+
+    }
+
+}
+
+
+// TREAT BUTTON
+
+function celebrate() {
+
+    launchConfetti();
+
+    alert(
+        "Deal confirmed! 😄❤️\n\n4th January - Canteen Treat!\n\nHappy New Year, Cookie! 🍪"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
