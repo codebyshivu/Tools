@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Himani | Happy New Year 2027</title>
+<title>Happy New Year Himani ❤️</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
@@ -55,7 +54,7 @@ button {
     pointer-events: none;
 }
 
-/* COMMON */
+/* INTRO */
 
 .screen {
     min-height: 100vh;
@@ -124,32 +123,11 @@ button {
     box-shadow: 0 10px 35px #e7bd7733;
 }
 
-/* INTRO */
-
-#intro {
-    display: flex;
-}
-
-/* NEW YEAR */
-
-#countdown {
-    display: none;
-}
-
-.year {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(65px, 12vw, 125px);
-    color: var(--gold);
-    margin: 20px 0;
-    animation: glow 2s infinite alternate;
-}
-
-/* MEMORIES */
+/* STORY */
 
 #story {
     display: none;
     padding: 100px 20px;
-    min-height: 100vh;
 }
 
 .section-heading {
@@ -181,11 +159,11 @@ button {
     background: linear-gradient(135deg, #ffffff0c, #ffffff04);
     border-radius: 22px;
     box-shadow: 0 20px 60px #00000025;
+    animation: memoryIn .8s ease;
 }
 
 .memory.active {
     display: block;
-    animation: memoryIn .8s ease;
 }
 
 .memory-number {
@@ -257,13 +235,12 @@ button {
     background: var(--gold);
 }
 
-/* LETTER */
+/* PERSONAL MESSAGE */
 
 #letter {
     display: none;
     padding: 100px 22px;
     text-align: center;
-    min-height: 100vh;
 }
 
 .letter-content {
@@ -363,58 +340,29 @@ footer {
 /* ANIMATIONS */
 
 @keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(35px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes memoryIn {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(.97);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; transform: translateY(25px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes glow {
-    from {
-        text-shadow: 0 0 10px #e7bd7733;
-    }
-    to {
-        text-shadow: 0 0 35px #e7bd7799;
-    }
+    from { text-shadow: 0 0 10px #e7bd7733; }
+    to { text-shadow: 0 0 35px #e7bd7799; }
 }
 
 @keyframes bounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-15px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
 }
 
 @media(max-width: 600px) {
-    .memory {
-        padding: 40px 20px;
-    }
-
-    .letter-content {
-        padding: 35px 20px;
-    }
-
-    .main-btn {
-        padding: 13px 20px;
-        font-size: 11px;
-    }
+    .memory { padding: 40px 20px; }
+    .time-box { width: 68px; }
+    .time-box strong { font-size: 22px; }
 }
 </style>
 </head>
@@ -424,30 +372,21 @@ footer {
 <div class="background"></div>
 <canvas id="particles"></canvas>
 
-<!-- 1. WELCOME -->
+<!-- INTRO -->
 
 <section class="screen" id="intro">
-
     <div class="intro-content">
 
-        <div class="small-label">
-            A SPECIAL NEW YEAR EXPERIENCE
-        </div>
+        <div class="small-label">A SPECIAL NEW YEAR EXPERIENCE</div>
 
-        <h1>
-            To Someone<br>
-            <span>Special.</span>
-        </h1>
+        <h1>To Someone<br> <span>Special.</span></h1>
 
         <div class="gold-line"></div>
 
         <p>
             Some people enter our lives unexpectedly
-            and slowly become an unforgettable part
-            of our journey.
-
-            This little surprise is dedicated
-            to one such person.
+            and slowly become an unforgettable part of our journey.
+            This little surprise is dedicated to one such person.
         </p>
 
         <button class="main-btn" onclick="startExperience()">
@@ -459,219 +398,127 @@ footer {
         </p>
 
     </div>
-
 </section>
 
-
-<!-- 2. NEW YEAR REVEAL -->
-
-<section class="screen" id="countdown">
-
-    <div class="intro-content">
-
-        <div class="small-label">
-            A NEW CHAPTER BEGINS
-        </div>
-
-        <h2 style="font-family:'Playfair Display';font-size:35px;">
-            Goodbye
-            <span style="color:var(--gold)">2026</span>
-        </h2>
-
-        <div class="year">2027</div>
-
-        <h2 style="font-family:'Playfair Display';">
-            Happy New Year, Himani! ❤️
-        </h2>
-
-        <div class="gold-line"></div>
-
-        <p>
-            New dreams, new beginnings,
-            new achievements and countless
-            beautiful memories waiting to be created.
-
-            May this year bring you everything
-            you truly deserve.
-        </p>
-
-        <button class="main-btn" onclick="openStory()">
-            LET'S RELIVE OUR MEMORIES →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- 3. OUR MEMORIES -->
+<!-- MEMORIES -->
 
 <section id="story">
 
     <div class="section-heading">
 
-        <div class="small-label">
-            A FEW CHAPTERS OF OUR JOURNEY
-        </div>
+        <div class="small-label">A FEW CHAPTERS OF OUR JOURNEY</div>
 
         <h2>Our Little Story ❤️</h2>
 
-        <p>
-            Five memories, countless feelings
-            and one beautiful bond.
-        </p>
+        <p>Five memories, countless feelings and one beautiful bond.</p>
 
     </div>
 
     <div class="memory-container">
 
-        <!-- MEMORY 1 -->
-
         <div class="memory active">
 
-            <div class="memory-number">
-                MEMORY 01 / 05
-            </div>
+            <div class="memory-number">MEMORY 01 / 05</div>
 
             <div class="memory-icon">🧬</div>
 
             <h3>How It All Began</h3>
 
             <p>
-                It all started on 15th October,
-                World Anatomy Day.
+                It all started on 15th October, World Anatomy Day.
 
-                But our official meeting happened
-                on 24th October, in the evening,
-                with rainy weather and cookies
-                being the reason behind that
-                little beginning.
+                But our official meeting happened on 24th October,
+                in the evening, with rainy weather and cookies
+                being the reason behind that little beginning.
 
-                Who knew that something as simple
-                as cookies would become such a
-                sweet part of our story?
+                Who knew that something as simple as cookies
+                would become such a sweet part of our story?
 
-                Sometimes the best connections
-                begin in the most unexpected ways.
+                Sometimes the best connections begin in the
+                most unexpected ways.
             </p>
 
         </div>
 
-
-        <!-- MEMORY 2 -->
-
         <div class="memory">
 
-            <div class="memory-number">
-                MEMORY 02 / 05
-            </div>
+            <div class="memory-number">MEMORY 02 / 05</div>
 
             <div class="memory-icon">🚶‍♀️</div>
 
             <h3>Time, Walks & Little Moments</h3>
 
             <p>
-                Slowly, we started spending
-                more time together.
+                Slowly, we started spending more time together.
 
-                Walking, doing classwork,
-                discussing things and sharing
-                those little moments that made
+                Walking, doing classwork, discussing things
+                and sharing those little moments that made
                 ordinary days special.
 
-                Thank you for being there
-                during that time.
+                Thank you for being there during that time.
+                You were the one who made me realise that
+                I could actually do anything if I believed in myself.
 
-                You were the one who made me
-                realise that I could actually
-                do anything if I believed in myself.
-
-                Your encouragement meant more
-                than you probably know.
+                Your encouragement meant more than you probably know.
             </p>
 
         </div>
 
-
-        <!-- MEMORY 3 -->
-
         <div class="memory">
 
-            <div class="memory-number">
-                MEMORY 03 / 05
-            </div>
+            <div class="memory-number">MEMORY 03 / 05</div>
 
             <div class="memory-icon">📚</div>
 
             <h3>Managing Everything Together</h3>
 
             <p>
-                Classes, assignments, practicals,
-                deadlines and all the academic chaos!
+                Classes, assignments, practicals, deadlines
+                and all the academic chaos!
 
-                Somehow, we managed our workload
-                and kept moving forward.
+                Somehow, we managed our workload and
+                kept moving forward.
 
-                There were so many things happening
-                around us, but working together
-                made things easier.
+                There were so many things happening around us,
+                but working together made things easier.
 
-                We both know that we are capable
-                of doing much more than we
-                sometimes imagine.
-
-                Thank you for being a part
-                of this journey.
+                We both know that we are capable of doing
+                much more than we sometimes imagine.
             </p>
 
         </div>
 
-
-        <!-- MEMORY 4 -->
-
         <div class="memory">
 
-            <div class="memory-number">
-                MEMORY 04 / 05
-            </div>
+            <div class="memory-number">MEMORY 04 / 05</div>
 
             <div class="memory-icon">🤍</div>
 
             <h3>Your Care Meant Everything</h3>
 
             <p>
-                You started caring for me in ways
-                I will always appreciate.
+                You started caring for me in ways I will
+                always appreciate.
 
-                And honestly, I feel that I couldn't
-                care for you as much as you cared
-                for me.
+                And honestly, I feel that I couldn't care
+                for you as much as you cared for me.
 
-                Slowly, time moved forward.
-                We both got busy, many things
-                happened, classes became hectic
-                and there was a little distance
-                between us.
+                Slowly, time moved forward. We both got busy,
+                many things happened, classes became hectic
+                and there was a little distance between us.
 
-                But I believe our bond, whether
-                in work, friendship or anything else,
-                is stronger than these temporary
-                situations.
+                But I believe our bond, whether in work,
+                friendship or anything else, is stronger
+                than these temporary situations.
 
-                We don't always need to prove
-                or express everything.
+                We don't always need to prove or express everything.
             </p>
 
         </div>
 
-
-        <!-- MEMORY 5 -->
-
         <div class="memory">
 
-            <div class="memory-number">
-                MEMORY 05 / 05
-            </div>
+            <div class="memory-number">MEMORY 05 / 05</div>
 
             <div class="memory-icon">✨</div>
 
@@ -679,53 +526,38 @@ footer {
 
             <p>
                 Thank you for everything you have done.
-
-                For your time, your support,
-                your care, your encouragement
-                and all those little things that
-                might seem ordinary to you.
+                For your time, your support, your care,
+                your encouragement and all those little
+                things that might seem ordinary to you.
 
                 I once shared my feelings with you.
                 When you told me that we were friends,
-                I understood your perspective and
-                took a step back, respecting
-                what you felt.
+                I understood your perspective and took your time, i am ready to become your tortoise, respecting what you felt.
 
-                But that doesn't change the fact
-                that you are a very special person
-                to me.
+                But that doesn't change the fact that
+                you are a very special person to me.
 
-                If there is something you need
-                and it is possible for me to bring
-                or arrange, I'll always try my best.
+                If there is something you need and it is
+                possible for me to bring or arrange,
+                I'll always try my best.
 
-                I genuinely want to see you happy
-                and successful in the coming years.
+                I genuinely want to see you happy and
+                successful in the coming years.
             </p>
 
         </div>
 
-
-        <!-- NAVIGATION -->
-
         <div class="memory-navigation">
 
-            <button
-                class="nav-btn"
-                id="prevBtn"
-                onclick="changeMemory(-1)">
+            <button class="nav-btn" id="prevBtn" onclick="changeMemory(-1)">
                 ← Previous
             </button>
 
-            <span id="memoryCount"
-            style="color:#aaa;font-size:12px;">
+            <span id="memoryCount" style="color:#aaa;font-size:12px;">
                 01 / 05
             </span>
 
-            <button
-                class="nav-btn"
-                id="nextBtn"
-                onclick="changeMemory(1)">
+            <button class="nav-btn" id="nextBtn" onclick="changeMemory(1)">
                 Next →
             </button>
 
@@ -737,99 +569,75 @@ footer {
 
 </section>
 
-
-<!-- 4. PERSONAL LETTER -->
+<!-- HEARTFELT LETTER -->
 
 <section id="letter">
 
     <div class="letter-content">
 
-        <div class="small-label">
-            SOMETHING FROM MY HEART
-        </div>
+        <div class="small-label">SOMETHING FROM MY HEART</div>
 
         <h2>Dear Himani,</h2>
 
         <p>
-            Life gets busy. People get occupied
-            with their own responsibilities,
-            classes, goals and problems.
-
-            Sometimes we don't get enough time
-            to talk, but that doesn't mean
-            every connection becomes weaker.
+            Life gets busy. People get occupied with their own
+            responsibilities, classes, goals and problems.
+            Sometimes we don't get enough time to talk,
+            but that doesn't mean every connection becomes weaker.
         </p>
 
         <p>
-            I believe our bonding is much more
-            meaningful than anything that needs
-            to be explained in front of others.
-
-            Whether it is friendship, studies
-            or work, I hope we continue
-            supporting each other.
+            I believe our bonding is much more meaningful
+            than anything that needs to be explained in front
+            of others. Whether it is friendship, studies or work,
+            I hope we continue supporting each other.
         </p>
 
         <p>
-            I wish that in 2027, we do lots
-            of work together, achieve great
-            things in our studies and set a
-            perfect example that two people
-            can accomplish anything with
-            dedication, understanding and teamwork.
+            I wish that in 2027, we do lots of work together,
+            achieve great things in our studies and set a
+            perfect example that two people can accomplish
+            anything with dedication, understanding and teamwork.
         </p>
 
         <p>
-            And one more thing: no matter what
-            happens between us, let's always
-            maintain our understanding and respect.
-
-            Whatever personal matters we have,
-            let's keep them private and never
-            let them affect our professionalism
+            And one more thing: no matter what happens between us,
+            let's always maintain our understanding and respect.
+            Whatever personal matters we have, let's keep them
+            private and never let them affect our professionalism
             or create unnecessary situations in class.
         </p>
 
         <p>
-            I hope this bond stays strong
-            in the coming years.
-
-            More achievements, more teamwork,
-            more laughter and many more
-            memories to create.
+            I hope this bond stays strong in the coming years.
+            More achievements, more teamwork, more laughter
+            and many more memories to create.
         </p>
 
         <div class="gold-line"></div>
 
         <p style="color:var(--gold);font-size:16px;">
-            Here's to our friendship,
-            our growth and our journey!
+            Here's to our relationship our growth and our journey!
         </p>
 
     </div>
 
     <div style="text-align:center;margin-top:35px;">
-
         <button class="main-btn" onclick="showFinal()">
             ONE LAST THING... ❤️
         </button>
-
     </div>
 
 </section>
 
-
-<!-- 5. FINAL SURPRISE -->
+<!-- FINAL WISH -->
 
 <section id="final">
 
-    <div class="small-label">
-        A NEW CHAPTER BEGINS
-    </div>
+    <div class="small-label">A NEW CHAPTER BEGINS</div>
 
     <h1 class="final-title">
-        Happy New Year<br>
-        Himani!
+        Happy New Year<br>Himani!
     </h1>
 
     <div class="cookie">🍪</div>
@@ -854,37 +662,27 @@ footer {
 
     </p>
 
-
-    <!-- TREAT INVITATION -->
-
     <div class="treat-card">
 
-        <div style="font-size:40px;margin-bottom:15px;">
-            🍰☕
-        </div>
+        <div style="font-size:40px;margin-bottom:15px;">🍰☕</div>
 
         <h3>And I Have Just ONE Request!</h3>
 
         <p>
-
-            4th January ko canteen mein
-            meri taraf se aapke liye
-            ek special treat hogi!
-
-            <br><br>
+            4th January ko canteen mein meri taraf se
+            aapke liye ek special treat hogi!
 
             So please mana mat karna...
 
             <br><br>
 
             <strong style="color:var(--gold);font-size:15px;">
-                As a friend, it's a little New Year treat! ❤️
+                As a partner, it's a little New Year treat! ❤️
             </strong>
 
             <br><br>
 
             No excuses allowed. Deal? 😄
-
         </p>
 
         <button class="main-btn" onclick="celebrate()">
@@ -893,26 +691,21 @@ footer {
 
     </div>
 
-
     <div class="signature">
         With lots of good wishes,<br>
-        Your Friend ❤️
+        Your co cr ( Shivanshu Jain )❤️
     </div>
 
     <footer>
         Made with appreciation, respect and lots of memories.
-        <br>
-        A little website, for someone special.
+        <br> A little website, for someone special.
     </footer>
 
 </section>
 
-
 <script>
 
-/* =================================
-   GOLDEN PARTICLE BACKGROUND
-================================= */
+// PARTICLE BACKGROUND
 
 const canvas = document.getElementById("particles");
 const ctx = canvas.getContext("2d");
@@ -923,20 +716,17 @@ function resizeCanvas() {
 }
 
 resizeCanvas();
-
 window.addEventListener("resize", resizeCanvas);
 
 let particles = [];
 
-for (let i = 0; i < 65; i++) {
-
+for(let i = 0; i < 65; i++) {
     particles.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
         size: Math.random() * 2 + 1,
         speed: Math.random() * 0.5 + 0.1
     });
-
 }
 
 function animateParticles() {
@@ -946,96 +736,52 @@ function animateParticles() {
     particles.forEach(p => {
 
         ctx.beginPath();
-
-        ctx.arc(
-            p.x,
-            p.y,
-            p.size,
-            0,
-            Math.PI * 2
-        );
-
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(231,189,119,0.5)";
         ctx.fill();
 
         p.y -= p.speed;
 
-        if (p.y < 0) {
-
+        if(p.y < 0) {
             p.y = canvas.height;
             p.x = Math.random() * canvas.width;
-
         }
 
     });
 
     requestAnimationFrame(animateParticles);
-
 }
 
 animateParticles();
 
 
-/* =================================
-   INSTANT NEW YEAR EXPERIENCE
-================================= */
+// INTRO TO STORY
 
 function startExperience() {
-
     document.getElementById("intro").style.display = "none";
-
-    const newYear = document.getElementById("countdown");
-
-    newYear.style.display = "flex";
-
-    newYear.scrollIntoView({
-        behavior: "smooth"
-    });
-
+    openStory();
 }
 
 
-/* =================================
-   OPEN MEMORIES
-================================= */
-
-const memories = document.querySelectorAll(".memory");
-
-let currentMemory = 0;
+// STORY REVEAL
 
 function openStory() {
 
-    document.getElementById("countdown").style.display = "none";
-
     const story = document.getElementById("story");
-
     story.style.display = "block";
 
-    currentMemory = 0;
-
-    memories.forEach((memory, index) => {
-
-        memory.classList.toggle(
-            "active",
-            index === 0
-        );
-
-    });
+    story.scrollIntoView({behavior:"smooth"});
 
     createProgress();
-
-    updateNavigation();
-
-    story.scrollIntoView({
-        behavior: "smooth"
-    });
 
 }
 
 
-/* =================================
-   MEMORY PROGRESS INDICATORS
-================================= */
+// MEMORY NAVIGATION
+
+let currentMemory = 0;
+
+const memories = document.querySelectorAll(".memory");
 
 function createProgress() {
 
@@ -1049,9 +795,7 @@ function createProgress() {
 
         dot.className = "dot";
 
-        if (index === currentMemory) {
-            dot.classList.add("active");
-        }
+        if(index === 0) dot.classList.add("active");
 
         progress.appendChild(dot);
 
@@ -1059,57 +803,30 @@ function createProgress() {
 
 }
 
-
-/* =================================
-   MEMORY NAVIGATION
-================================= */
-
 function changeMemory(direction) {
-
-    const newIndex = currentMemory + direction;
-
-    // Move to personal letter after final memory
-    if (newIndex >= memories.length) {
-
-        document.getElementById("story").style.display = "none";
-
-        const letter = document.getElementById("letter");
-
-        letter.style.display = "block";
-
-        letter.scrollIntoView({
-            behavior: "smooth"
-        });
-
-        return;
-
-    }
-
-    if (newIndex < 0) {
-        return;
-    }
 
     memories[currentMemory].classList.remove("active");
 
-    currentMemory = newIndex;
+    currentMemory += direction;
+
+    if(currentMemory < 0) currentMemory = 0;
+
+    if(currentMemory >= memories.length) {
+
+        currentMemory = memories.length - 1;
+
+    }
 
     memories[currentMemory].classList.add("active");
 
-    createProgress();
-
-    updateNavigation();
-
-}
-
-
-/* =================================
-   UPDATE NAVIGATION BUTTONS
-================================= */
-
-function updateNavigation() {
-
     document.getElementById("memoryCount").textContent =
-        String(currentMemory + 1).padStart(2, "0") + " / 05";
+        String(currentMemory + 1).padStart(2,"0") + " / 05";
+
+    document.querySelectorAll(".dot").forEach((dot,index) => {
+
+        dot.classList.toggle("active", index === currentMemory);
+
+    });
 
     document.getElementById("prevBtn").style.opacity =
         currentMemory === 0 ? "0.4" : "1";
@@ -1119,12 +836,32 @@ function updateNavigation() {
         ? "Continue →"
         : "Next →";
 
+    if(currentMemory === memories.length - 1) {
+
+        document.getElementById("nextBtn").onclick = function() {
+
+            document.getElementById("story").style.display = "none";
+
+            const letter = document.getElementById("letter");
+            letter.style.display = "block";
+
+            letter.scrollIntoView({behavior:"smooth"});
+
+            this.onclick = () => changeMemory(1);
+
+        };
+
+    } else {
+
+        document.getElementById("nextBtn").onclick =
+            () => changeMemory(1);
+
+    }
+
 }
 
 
-/* =================================
-   PERSONAL LETTER TO FINAL SCREEN
-================================= */
+// FINAL REVEAL
 
 function showFinal() {
 
@@ -1134,96 +871,66 @@ function showFinal() {
 
     final.style.display = "flex";
 
-    final.scrollIntoView({
-        behavior: "smooth"
-    });
+    final.scrollIntoView({behavior:"smooth"});
 
     launchConfetti();
 
 }
 
 
-/* =================================
-   CONFETTI CELEBRATION
-================================= */
+// CONFETTI
 
 function launchConfetti() {
 
-    const emojis = [
-        "✨",
-        "❤️",
-        "🍪",
-        "🎉",
-        "💛",
-        "🌟"
-    ];
+    const emojis = ["✨","❤️","🍪","🎉","💛","🌟"];
 
-    for (let i = 0; i < 55; i++) {
+    for(let i = 0; i < 55; i++) {
 
         const element = document.createElement("div");
 
         element.textContent =
-            emojis[Math.floor(Math.random() * emojis.length)];
+            emojis[Math.floor(Math.random()*emojis.length)];
 
         element.style.position = "fixed";
-
-        element.style.left = Math.random() * 100 + "vw";
-
+        element.style.left = Math.random()*100 + "vw";
         element.style.top = "-30px";
-
         element.style.fontSize = "20px";
-
         element.style.zIndex = "999";
-
         element.style.pointerEvents = "none";
 
         document.body.appendChild(element);
 
-        const duration = 2500 + Math.random() * 3000;
+        const duration = 2500 + Math.random()*3000;
 
-        element.animate(
+        element.animate([
 
-            [
-                {
-                    transform: "translateY(0) rotate(0deg)",
-                    opacity: 1
-                },
-
-                {
-                    transform:
-                    `translateY(${window.innerHeight + 100}px) rotate(500deg)`,
-                    opacity: 0
-                }
-            ],
+            { transform: "translateY(0) rotate(0deg)", opacity: 1 },
 
             {
-                duration: duration,
-                easing: "ease-in"
+                transform: `translateY(${window.innerHeight+100}px) rotate(500deg)`,
+                opacity: 0
             }
 
-        );
+        ], {
+            duration: duration,
+            easing: "ease-in"
+        });
 
-        setTimeout(() => {
-            element.remove();
-        }, duration);
+        setTimeout(() => element.remove(), duration);
 
     }
 
 }
 
 
-/* =================================
-   FINAL COOKIE TREAT
-================================= */
+// TREAT BUTTON
 
 function celebrate() {
 
     launchConfetti();
 
     alert(
-        "Deal confirmed! 😄❤️\n\n" +
-        "4th January - Canteen Treat!\n\n" +
-        "Happy New Year, Cookie! 🍪"
+        "Deal confirmed! 😄❤️\n\n4th January - Canteen Treat!\n\nHappy New Year, Cookie! 🍪"
     );
 
 }
