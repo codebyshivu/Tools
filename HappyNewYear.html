@@ -277,6 +277,33 @@ button {
     background: var(--gold);
 }
 
+/* NEXT-STEP INDICATOR */
+.next-hint {
+    width: fit-content;
+    max-width: 100%;
+    margin: 24px auto 0;
+    padding: 10px 17px;
+    border: 1px solid #e7bd7755;
+    border-radius: 30px;
+    color: var(--gold);
+    background: #e7bd7710;
+    font-size: 12px;
+    animation: hintPulse 1.8s ease-in-out infinite;
+}
+.hint-arrow {
+    display: inline-block;
+    margin-right: 6px;
+    animation: pointDown .8s ease-in-out infinite alternate;
+}
+@keyframes hintPulse {
+    0%, 100% { box-shadow: 0 0 0 0 #e7bd7720; opacity: .82; }
+    50% { box-shadow: 0 0 0 7px #e7bd7700; opacity: 1; }
+}
+@keyframes pointDown {
+    from { transform: translateY(-2px); }
+    to { transform: translateY(4px); }
+}
+
 /* PERSONAL MESSAGE */
 
 #letter {
@@ -377,6 +404,31 @@ footer {
     padding: 25px;
     color: #858997;
     font-size: 11px;
+}
+
+/* DEAL BUTTON CUE */
+.deal-hint {
+    margin-top: 24px;
+    color: var(--gold);
+    font-size: 12px;
+    line-height: 1.7;
+}
+.deal-btn {
+    position: relative;
+    font-weight: 700;
+    animation: dealPulse 1.6s ease-in-out infinite;
+}
+.deal-btn::after {
+    content: "TAP HERE";
+    display: block;
+    margin-top: 5px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    opacity: .8;
+}
+@keyframes dealPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 #e7bd7750; }
+    50% { transform: scale(1.045); box-shadow: 0 0 0 10px #e7bd7700; }
 }
 
 /* ANIMATIONS */
@@ -641,6 +693,11 @@ footer {
 
         </div>
 
+        <div class="next-hint" id="nextHint" aria-live="polite">
+            <span class="hint-arrow">👇</span>
+            Tap <strong>Next →</strong> to continue through the memories
+        </div>
+
         <div class="memory-navigation">
 
             <button class="nav-btn" id="prevBtn" onclick="changeMemory(-1)">
@@ -779,7 +836,11 @@ footer {
             No excuses allowed. Deal? 😄
         </p>
 
-        <button class="main-btn" onclick="celebrate()">
+        <div class="deal-hint">
+            👇 If you'd like to accept the treat, tap the button below
+        </div>
+
+        <button class="main-btn deal-btn" onclick="celebrate()">
             IT'S A DEAL! 🍪
         </button>
 
@@ -978,6 +1039,11 @@ function changeMemory(direction) {
         ? "Continue →"
         : "Next →";
 
+    document.getElementById("nextHint").innerHTML =
+        currentMemory === memories.length - 1
+        ? '<span class="hint-arrow">👇</span> Last memory! Tap <strong>Continue →</strong> to read the message'
+        : '<span class="hint-arrow">👇</span> Tap <strong>Next →</strong> to see the next memory';
+
     if(currentMemory === memories.length - 1) {
 
         document.getElementById("nextBtn").onclick = function() {
@@ -1071,9 +1137,14 @@ function celebrate() {
 
     launchConfetti();
 
-    alert(
-        "Deal confirmed! 😄❤️\n\n4th January - Canteen Treat!\n\nHappy New Year, Cookie! 🍪"
-    );
+    // Open WhatsApp with the requested pre-filled message.
+    const phoneNumber = "919463785736";
+    const message = encodeURIComponent("i am ready");
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+
+    setTimeout(() => {
+        window.location.href = whatsappURL;
+    }, 450);
 
 }
 
