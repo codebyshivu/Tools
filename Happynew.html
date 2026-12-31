@@ -125,11 +125,45 @@ button {
 
 /* COUNTDOWN */
 
+#countdown {
+    display: none;
+    flex-direction: column;
+}
 
+.year {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 12vw, 125px);
+    color: var(--gold);
+    margin: 20px 0;
+}
 
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
 
+.time-box {
+    width: 85px;
+    padding: 18px 8px;
+    background: #ffffff0c;
+    border: 1px solid #ffffff22;
+    border-radius: 12px;
+}
 
+.time-box strong {
+    display: block;
+    font-size: 27px;
+    color: var(--gold);
+}
 
+.time-box small {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
 
 /* STORY */
 
@@ -397,6 +431,161 @@ footer {
     50% { transform: scale(1.045); box-shadow: 0 0 0 10px #e7bd7700; }
 }
 
+
+/* NEW YEAR LAMP + ROCKET EXPERIENCE */
+.celebration-screen {
+    display: none;
+    min-height: 100vh;
+    padding: 75px 20px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+.celebration-inner {
+    width: min(850px, 100%);
+    animation: fadeUp 1s ease both;
+}
+.celebration-title {
+    margin: 25px 0 15px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: 1.18;
+    color: #fff;
+}
+.celebration-title span { color: var(--gold); }
+.celebration-copy {
+    max-width: 620px;
+    margin: 15px auto;
+    color: #c9cad2;
+    font-size: 14px;
+    line-height: 2;
+}
+.lamp-wrap {
+    position: relative;
+    width: 190px;
+    height: 205px;
+    margin: 20px auto 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    filter: drop-shadow(0 0 18px #e7bd7733);
+}
+.lamp-glow {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    top: -4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffdb8a55 0%, #e7bd7720 38%, transparent 72%);
+    opacity: 0;
+    transform: scale(.55);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+#lampScene.lamp-on .lamp-glow {
+    opacity: 1;
+    transform: scale(1.35);
+    animation: lampBreath 3s ease-in-out infinite alternate;
+}
+.lamp-flame {
+    z-index: 2;
+    color: #ffe7a3;
+    font-size: 52px;
+    line-height: 1;
+    opacity: .15;
+    text-shadow: 0 0 10px #ffc85c;
+    transition: opacity 1.2s ease, text-shadow 1.2s ease;
+}
+#lampScene.lamp-on .lamp-flame {
+    opacity: 1;
+    text-shadow: 0 0 15px #ffd36a, 0 0 45px #ffae36, 0 0 75px #ffae36;
+    animation: flameFlicker 1.2s ease-in-out infinite alternate;
+}
+.lamp-shade {
+    z-index: 1;
+    width: 100px;
+    height: 65px;
+    margin-top: -2px;
+    background: linear-gradient(135deg, #f8d58d, #a86b2d 55%, #f0c477);
+    border: 2px solid #ffe1a1;
+    border-radius: 12px 12px 38px 38px;
+    box-shadow: inset 0 0 15px #fff4c655;
+}
+.lamp-base {
+    width: 135px;
+    height: 13px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #8d5529, #f2c477, #8d5529);
+}
+@keyframes lampBreath { from { filter: brightness(.85); } to { filter: brightness(1.3); } }
+@keyframes flameFlicker { from { transform: scale(.94) rotate(-3deg); } to { transform: scale(1.08) rotate(3deg); } }
+.celebration-next { margin-top: 28px; }
+.tap-note { margin-top: 15px; color: var(--gold); font-size: 11px; letter-spacing: .4px; }
+.rocket-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 6vw, 48px);
+    color: var(--gold);
+    margin: 15px 0;
+}
+.rocket-row {
+    display: flex;
+    justify-content: center;
+    gap: clamp(10px, 4vw, 35px);
+    flex-wrap: wrap;
+    margin: 35px auto 22px;
+}
+.rocket-card {
+    width: 145px;
+    min-height: 165px;
+    border: 1px solid #e7bd7755;
+    border-radius: 20px;
+    background: #ffffff0a;
+    color: var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: .35s ease;
+}
+.rocket-card:not(:disabled) { cursor: pointer; animation: rocketPulse 1.8s ease-in-out infinite; }
+.rocket-card:disabled { opacity: .38; cursor: not-allowed; filter: grayscale(.6); }
+.rocket-card.launched {
+    border-color: var(--gold);
+    background: #e7bd7720;
+    box-shadow: 0 0 35px #e7bd7740;
+    animation: rocketIgnite .7s ease;
+}
+.rocket-number { font-size: 10px; letter-spacing: 3px; }
+.rocket-emoji { font-size: 55px; display: inline-block; }
+.rocket-card.launched .rocket-emoji { animation: rocketFly 1.1s ease-in forwards; }
+.rocket-label { font-size: 9px; letter-spacing: 2px; }
+@keyframes rocketPulse { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes rocketIgnite { 0% { transform: scale(.9); } 45% { transform: scale(1.12); box-shadow: 0 0 45px #ffb34799; } 100% { transform: scale(1); } }
+@keyframes rocketFly { 0% { transform: translateY(0) scale(1); } 65% { transform: translateY(-55px) scale(1.15); opacity: 1; } 100% { transform: translateY(-100px) scale(.7); opacity: .2; } }
+.wish-reveal {
+    max-width: 620px;
+    min-height: 145px;
+    margin: 20px auto 0;
+    padding: 24px;
+    border: 1px solid #e7bd7755;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #e7bd7715, #ffffff06);
+    opacity: .85;
+}
+.wish-star { color: var(--gold); font-size: 25px; }
+.wish-reveal h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 25px;
+    margin: 8px 0;
+}
+.wish-reveal p { color: #d0d1d8; font-size: 13px; line-height: 1.9; }
+.wish-reveal.wish-pop { animation: wishPop .7s ease both; }
+@keyframes wishPop { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
 /* ANIMATIONS */
 
 @keyframes fadeUp {
@@ -460,17 +649,69 @@ footer {
     </div>
 </section>
 
+<!-- LAMP REVEAL -->
+<section id="lampScene" class="celebration-screen" aria-live="polite">
+    <div class="celebration-inner">
+        <div class="small-label">A LITTLE LIGHT FOR A NEW BEGINNING</div>
+        <div class="lamp-wrap">
+            <div class="lamp-glow" id="lampGlow"></div>
+            <div class="lamp-flame" id="lampFlame">✦</div>
+            <div class="lamp-shade"></div>
+            <div class="lamp-base"></div>
+        </div>
+        <h1 class="celebration-title">Happy New Year<br><span>Himani!</span></h1>
+        <p class="celebration-copy">
+            A fresh year is here, bringing new hopes, gentle beginnings
+            and countless reasons to smile. May this year be kind to you.
+        </p>
+        <button class="main-btn celebration-next" onclick="openRockets()">NEXT · A LITTLE SURPRISE →</button>
+        <div class="tap-note">👇 Tap next to see your three New Year wishes</div>
+    </div>
+</section>
+
+<!-- THREE ROCKET WISHES -->
+<section id="rocketScene" class="celebration-screen" aria-live="polite">
+    <div class="celebration-inner">
+        <div class="small-label">THREE ROCKETS · THREE WISHES</div>
+        <h2 class="rocket-heading">A wish for every little dream ✨</h2>
+        <p class="celebration-copy">Tap each rocket to light it up and reveal your wish.</p>
+
+        <div class="rocket-row">
+            <button class="rocket-card" id="rocket1" onclick="launchRocket(0)" aria-label="Launch first rocket">
+                <span class="rocket-number">01</span><span class="rocket-emoji">🚀</span><span class="rocket-label">LIGHT ME</span>
+            </button>
+            <button class="rocket-card" id="rocket2" onclick="launchRocket(1)" aria-label="Launch second rocket" disabled>
+                <span class="rocket-number">02</span><span class="rocket-emoji">🚀</span><span class="rocket-label">COMING NEXT</span>
+            </button>
+            <button class="rocket-card" id="rocket3" onclick="launchRocket(2)" aria-label="Launch third rocket" disabled>
+                <span class="rocket-number">03</span><span class="rocket-emoji">🚀</span><span class="rocket-label">COMING NEXT</span>
+            </button>
+        </div>
+
+        <div class="wish-reveal" id="rocketWish" aria-live="polite">
+            <div class="wish-star">✧</div>
+            <h3 id="wishTitle">Your first wish is waiting...</h3>
+            <p id="wishText">Light the first rocket, Himani!</p>
+        </div>
+
+        <button class="main-btn celebration-next" id="recapButton" onclick="openRecap()" style="display:none;">
+            LET'S REVISIT 2026 → 
+        </button>
+        <div class="tap-note" id="rocketHint">Start with rocket 01 👆</div>
+    </div>
+</section>
+
 <!-- MEMORIES -->
 
 <section id="story">
 
     <div class="section-heading">
 
-        <div class="small-label">A FEW CHAPTERS OF OUR JOURNEY</div>
+        <div class="small-label">LOOKING BACK WITH A SMILE</div>
 
-        <h2>Our Little Story ❤️</h2>
+        <h2>2026 Recap ❤️</h2>
 
-        <p>Five memories, countless feelings and one beautiful bond.</p>
+        <p>Little moments, unexpected beginnings and memories worth keeping forever.</p>
 
     </div>
 
@@ -478,7 +719,7 @@ footer {
 
         <div class="memory active">
 
-            <div class="memory-number">MEMORY 01 / 05</div>
+            <div class="memory-number">RECAP MEMORY 01 / 05</div>
 
             <div class="memory-icon">🧬</div>
 
@@ -502,7 +743,7 @@ footer {
 
         <div class="memory">
 
-            <div class="memory-number">MEMORY 02 / 05</div>
+            <div class="memory-number">RECAP MEMORY 02 / 05</div>
 
             <div class="memory-icon">🚶‍♀️</div>
 
@@ -526,7 +767,7 @@ footer {
 
         <div class="memory">
 
-            <div class="memory-number">MEMORY 03 / 05</div>
+            <div class="memory-number">RECAP MEMORY 03 / 05</div>
 
             <div class="memory-icon">📚</div>
 
@@ -550,7 +791,7 @@ footer {
 
         <div class="memory">
 
-            <div class="memory-number">MEMORY 04 / 05</div>
+            <div class="memory-number">RECAP MEMORY 04 / 05</div>
 
             <div class="memory-icon">🤍</div>
 
@@ -578,7 +819,7 @@ footer {
 
         <div class="memory">
 
-            <div class="memory-number">MEMORY 05 / 05</div>
+            <div class="memory-number">RECAP MEMORY 05 / 05</div>
 
             <div class="memory-icon">✨</div>
 
@@ -824,17 +1065,94 @@ function animateParticles() {
 animateParticles();
 
 
-// INTRO: OPEN THE STORY DIRECTLY (NO COUNTDOWN)
+// INTRO AND COUNTDOWN
 
 function startExperience() {
+
     document.getElementById("intro").style.display = "none";
-    openStory();
+    openLamp();
+
 }
 
+
+
+// NEW YEAR CELEBRATION SEQUENCE
+function openLamp() {
+    document.getElementById("countdown").style.display = "none";
+    const scene = document.getElementById("lampScene");
+    scene.style.display = "flex";
+    requestAnimationFrame(() => scene.classList.add("lamp-on"));
+    scene.scrollIntoView({ behavior: "smooth" });
+}
+
+function openRockets() {
+    document.getElementById("lampScene").style.display = "none";
+    const scene = document.getElementById("rocketScene");
+    scene.style.display = "flex";
+    scene.scrollIntoView({ behavior: "smooth" });
+}
+
+const rocketWishes = [
+    {
+        title: "May your dreams take flight! 🚀",
+        text: "Himani, may 2027 bring you the courage to chase every dream, the confidence to believe in yourself and beautiful opportunities that take you closer to everything you wish for."
+    },
+    {
+        title: "A year full of happiness! ✨",
+        text: "May your days be filled with genuine smiles, peaceful moments, good health and people who value you. May even the smallest things bring you a reason to feel grateful and happy."
+    },
+    {
+        title: "Success in every new chapter! 🌟",
+        text: "May 2027 reward your hard work with wonderful achievements. Keep learning, keep growing and keep shining, Himani. I hope this year becomes one of your most memorable and successful years."
+    }
+];
+
+let rocketsLaunched = 0;
+
+function launchRocket(index) {
+    if (index !== rocketsLaunched) return;
+
+    const rocket = document.getElementById("rocket" + (index + 1));
+    rocket.classList.add("launched");
+    rocket.disabled = true;
+    rocket.querySelector(".rocket-label").textContent = "LAUNCHED!";
+
+    const wish = rocketWishes[index];
+    const reveal = document.getElementById("rocketWish");
+    reveal.classList.remove("wish-pop");
+    document.getElementById("wishTitle").textContent = wish.title;
+    document.getElementById("wishText").textContent = wish.text;
+    void reveal.offsetWidth;
+    reveal.classList.add("wish-pop");
+
+    launchConfetti();
+
+    rocketsLaunched++;
+    if (rocketsLaunched < 3) {
+        const nextRocket = document.getElementById("rocket" + (rocketsLaunched + 1));
+        nextRocket.disabled = false;
+        nextRocket.querySelector(".rocket-label").textContent = "LIGHT ME";
+        document.getElementById("rocketHint").textContent =
+            "Lovely! Now tap rocket 0" + (rocketsLaunched + 1) + " 👆";
+    } else {
+        document.getElementById("rocketHint").textContent =
+            "Three rockets, three wishes — all for you, Himani. ❤️";
+        document.getElementById("recapButton").style.display = "inline-block";
+    }
+}
+
+function openRecap() {
+    document.getElementById("rocketScene").style.display = "none";
+    openStory();
+}
 
 // STORY REVEAL
 
 function openStory() {
+
+    clearInterval(countdownInterval);
+
+    document.getElementById("countdown").style.display = "none";
 
     const story = document.getElementById("story");
     story.style.display = "block";
